@@ -12,7 +12,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/hairyhenderson/gomplate-ci-build:latest@sha256:143f7567fa863dbee2fe50dc7f484f8e0b5ce89ff47e7fd55facedbc57ca31ae
+      image: ghcr.io/hairyhenderson/gomplate-ci-build:latest@sha256:f87177bc36b7f585803608159128b6d2a5333058024d8cbb026e02858613b903
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: go test -coverprofile=c.out -v -race ./...
