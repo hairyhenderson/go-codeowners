@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.7.3](https://github.com/hairyhenderson/go-codeowners/compare/v0.7.2...v0.7.3) (2026-12-11)
+
+
+### Dependencies
+
+* **github-actions:** pin dependencies ([#83](https://github.com/hairyhenderson/go-codeowners/issues/83)) ([199077a](https://github.com/hairyhenderson/go-codeowners/commit/199077a21d19d3fd1f06d117a3446d0929e78b4e))
+* **github-actions:** update ghcr.io/hairyhenderson/gomplate-ci-build:latest docker digest to 143f756 ([#86](https://github.com/hairyhenderson/go-codeowners/issues/86)) ([cce2a2a](https://github.com/hairyhenderson/go-codeowners/commit/cce2a2afe085bcd51108522fdf2f032f14c03910))
+* **github-actions:** update ghcr.io/hairyhenderson/gomplate-ci-build:latest docker digest to 294dcbe ([#90](https://github.com/hairyhenderson/go-codeowners/issues/90)) ([a6887db](https://github.com/hairyhenderson/go-codeowners/commit/a6887dbd51ccda80ccf4bcb1846af274976d1383))
+* **github-actions:** update ghcr.io/hairyhenderson/gomplate-ci-build:latest docker digest to 72c4f3a ([#92](https://github.com/hairyhenderson/go-codeowners/issues/92)) ([c8d46d8](https://github.com/hairyhenderson/go-codeowners/commit/c8d46d89ad441dae56abfeaaca82f9eae93e5545))
+* **github-actions:** update ghcr.io/hairyhenderson/gomplate-ci-build:latest docker digest to 7b8fb78 ([#88](https://github.com/hairyhenderson/go-codeowners/issues/88)) ([6a75dc2](https://github.com/hairyhenderson/go-codeowners/commit/6a75dc2d0b4074f231b05d93385d79058161ce71))
+* **github-actions:** update ghcr.io/hairyhenderson/gomplate-ci-build:latest docker digest to d4e8931 ([#89](https://github.com/hairyhenderson/go-codeowners/issues/89)) ([3739692](https://github.com/hairyhenderson/go-codeowners/commit/3739692744ec4a87e365eee85a1daf222506014a))
+* **github-actions:** update ghcr.io/hairyhenderson/gomplate-ci-build:latest docker digest to eb9b66c ([#85](https://github.com/hairyhenderson/go-codeowners/issues/85)) ([050656b](https://github.com/hairyhenderson/go-codeowners/commit/050656b3f9350c723aa32d8973d98e20213f3103))
+* **github-actions:** update ghcr.io/hairyhenderson/gomplate-ci-build:latest docker digest to ef2ef47 ([#95](https://github.com/hairyhenderson/go-codeowners/issues/95)) ([001f94c](https://github.com/hairyhenderson/go-codeowners/commit/001f94cde29759238792e1ec72ab5e4b3bf0fc50))
+* **github-actions:** update ghcr.io/hairyhenderson/gomplate-ci-build:latest docker digest to f87177b ([#87](https://github.com/hairyhenderson/go-codeowners/issues/87)) ([1d39bc0](https://github.com/hairyhenderson/go-codeowners/commit/1d39bc0bf68606bdf78f814e045bd8929634562a))
+* **github-actions:** update googleapis/release-please-action digest to 21a2b05 ([#91](https://github.com/hairyhenderson/go-codeowners/issues/91)) ([2594db1](https://github.com/hairyhenderson/go-codeowners/commit/2594db12159350f9f1773591f9148e4338063130))
+* **github-actions:** update googleapis/release-please-action digest to 668c1de ([#93](https://github.com/hairyhenderson/go-codeowners/issues/93)) ([09df15b](https://github.com/hairyhenderson/go-codeowners/commit/09df15b5def469e28774103b7c1633de19e424fb))
+* **gomod:** update go toolchain directive to v1.27.4 [security] ([#82](https://github.com/hairyhenderson/go-codeowners/issues/82)) ([33ca3cf](https://github.com/hairyhenderson/go-codeowners/commit/33ca3cfe7c701f2328dc573b5b00a015b6426b63))
+* **gomod:** update go toolchain directive to v1.27.5 [security] ([#94](https://github.com/hairyhenderson/go-codeowners/issues/94)) ([4a23b39](https://github.com/hairyhenderson/go-codeowners/commit/4a23b395b41e21b00f8fb6c003e1c90c807b206d))
+* update Go to 1.27.3 ([#79](https://github.com/hairyhenderson/go-codeowners/issues/79)) ([b421392](https://github.com/hairyhenderson/go-codeowners/commit/b421392a43aabcaec13a8287303a4ef878382f8a))
+
 ## [0.7.2](https://github.com/hairyhenderson/go-codeowners/compare/v0.7.1...v0.7.2) (2026-10-16)
 
 
