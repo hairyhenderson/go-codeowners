@@ -92,13 +92,15 @@ func NewCodeowners(path string) (*Codeowners, error) {
 // FromFile creates a Codeowners from the path to a local file. Consider using
 // [FromFileWithFS] instead.
 func FromFile(path string) (*Codeowners, error) {
-	base := "/"
-	if filepath.IsAbs(path) && filepath.VolumeName(path) != "" {
-		base = path[:len(filepath.VolumeName(path))+1]
+	absolute, err := filepath.Abs(path)
+	if err != nil {
+		return nil, err
 	}
-	path = path[len(base):]
+	volume := filepath.VolumeName(absolute)
+	base := volume + string(filepath.Separator)
+	relative := strings.TrimPrefix(absolute[len(volume):], string(filepath.Separator))
 
-	return FromFileWithFS(os.DirFS(base), path)
+	return FromFileWithFS(os.DirFS(base), filepath.ToSlash(relative))
 }
 
 // FromFileWithFS creates a Codeowners from the path to a file relative to the
@@ -179,7 +181,7 @@ func removeComments(fields []string) []string {
 func parseDefaultOwners(line string) []string {
 	index := strings.LastIndex(line, "]")
 	if index != -1 && len(line) > index+1 {
-		return strings.Fields(strings.TrimSpace(line[index+1:]))
+		return removeComments(strings.Fields(line[index+1:]))
 	}
 	return nil
 }
@@ -243,6 +245,7 @@ func (c *Codeowners) PatternIndex(path string) int {
 
 // precompile all regular expressions
 var (
+	reLiteral      = regexp.MustCompile(`[.+?()|\[\]{}^$]`)
 	rePrependSlash = regexp.MustCompile(`([^\/+])/.*\*\.`)
 )
 
@@ -259,8 +262,8 @@ func getPattern(line string) (*regexp.Regexp, error) {
 		line = "/" + line
 	}
 
-	// Handle escaping the "." char
-	line = strings.ReplaceAll(line, ".", `\.`)
+	// Quote literal metacharacters before expanding the glob operators.
+	line = reLiteral.ReplaceAllString(line, `\$0`)
 
 	magicStar := "#$~"
 
@@ -275,9 +278,6 @@ func getPattern(line string) (*regexp.Regexp, error) {
 	// Handle escaping the "*" char
 	line = strings.ReplaceAll(line, `\*`, `\`+magicStar)
 	line = strings.ReplaceAll(line, `*`, `([^/]*)`)
-
-	// Handle escaping the "?" char
-	line = strings.ReplaceAll(line, "?", `\?`)
 
 	line = strings.ReplaceAll(line, magicStar, "*")
 

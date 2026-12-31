@@ -397,3 +397,26 @@ func ExampleCodeowners_Owners() {
 	// Output:
 	// Owner #0 is @hairyhenderson
 }
+
+func TestLiteralPatternsAndSectionComments(t *testing.T) {
+	input := "[Docs] @docs # default owners\nREADME.md\na+b.txt @text\nc++/ @cpp\nlib/(v1)[x]/*.go @dev"
+	c, err := FromReader(strings.NewReader(input), "")
+	require.NoError(t, err)
+	assert.Equal(t, []string{"@docs"}, c.Owners("README.md"))
+	assert.Equal(t, []string{"@text"}, c.Owners("a+b.txt"))
+	assert.Empty(t, c.Owners("aaab.txt"))
+	assert.Equal(t, []string{"@cpp"}, c.Owners("c++/source.cc"))
+	assert.Equal(t, []string{"@dev"}, c.Owners("lib/(v1)[x]/main.go"))
+}
+
+func TestFromFileRelative(t *testing.T) {
+	expected, err := FromFile(cwd())
+	require.NoError(t, err)
+	for _, dir := range []string{".", ".github", ""} {
+		t.Run(dir, func(t *testing.T) {
+			c, err := FromFile(dir)
+			require.NoError(t, err)
+			assert.Equal(t, expected.Owners("README.md"), c.Owners("README.md"))
+		})
+	}
+}
