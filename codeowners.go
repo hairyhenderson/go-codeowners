@@ -179,11 +179,19 @@ func removeComments(fields []string) []string {
 }
 
 func parseDefaultOwners(line string) []string {
-	index := strings.LastIndex(line, "]")
-	if index != -1 && len(line) > index+1 {
-		return removeComments(strings.Fields(line[index+1:]))
+	_, rest, found := strings.Cut(line, "]")
+	if !found {
+		return nil
 	}
-	return nil
+	// Only a bracket immediately after the section name is an approval count.
+	if strings.HasPrefix(rest, "[") {
+		_, rest, _ = strings.Cut(rest, "]")
+	}
+	owners := removeComments(strings.Fields(rest))
+	if len(owners) == 0 {
+		return nil
+	}
+	return owners
 }
 
 // if any of the elements ends with a \, it was an escaped space

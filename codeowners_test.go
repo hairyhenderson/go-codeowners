@@ -420,3 +420,13 @@ func TestFromFileRelative(t *testing.T) {
 		})
 	}
 }
+
+func TestDefaultOwnersWithBracketsInComment(t *testing.T) {
+	for _, header := range []string{
+		"[Docs] @docs # see [ticket]",
+		"[Docs][2] @docs # [ticket] @other",
+		"^[Docs #1] @docs # see [ticket]",
+	} {
+		assert.Equal(t, []string{"@docs"}, parseDefaultOwners(header), header)
+	}
+}
